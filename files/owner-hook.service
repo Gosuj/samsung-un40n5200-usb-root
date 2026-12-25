@@ -1,0 +1,12 @@
+[Unit]
+Description=Owner-level debloat and auto-launch hook
+After=basic.target
+
+[Service]
+Type=simple
+ExecStart=/bin/bash -c '. /home/owner/owner-hook.sh'
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target basic.target
